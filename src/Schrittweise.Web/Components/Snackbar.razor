@@ -1,0 +1,12 @@
+<div class="snackbar-region" role="status">
+    @if (Service.Current is { } message)
+    {
+        <div class="snackbar" @key="message.Id">
+            <span class="text">@message.Text</span>
+            @if (message.ActionLabel is not null)
+            {
+                <button type="button" class="action" @onclick="Service.RunActionAsync">@message.ActionLabel</button>
+            }
+        </div>
+    }
+</div>

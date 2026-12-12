@@ -1,0 +1,74 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+# Only one deployment at a time; a running one is allowed to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Test
+        run: dotnet test Schrittweise.slnx --configuration Release
+
+      - name: Publish
+        run: dotnet publish src/Schrittweise.Web/Schrittweise.Web.csproj --configuration Release --output release
+
+      - name: Prepare for GitHub Pages
+        shell: bash
+        env:
+          # Optional repository variable, e.g. "/" for a custom domain.
+          PAGES_BASE_PATH: ${{ vars.PAGES_BASE_PATH }}
+        run: |
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [[ -n "$PAGES_BASE_PATH" ]]; then
+            base="$PAGES_BASE_PATH"
+          elif [[ "$repo" == *.github.io ]]; then
+            base="/"
+          else
+            base="/$repo/"
+          fi
+          echo "Base path: $base"
+          sed -i "s|<base href=\"/\" />|<base href=\"$base\" />|" release/wwwroot/index.html
+          grep -q "<base href=\"$base\" />" release/wwwroot/index.html
+          # Deep links such as /todos are answered with 404.html: the app then routes by itself.
+          cp release/wwwroot/index.html release/wwwroot/404.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: release/wwwroot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

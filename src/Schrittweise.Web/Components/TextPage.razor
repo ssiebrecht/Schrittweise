@@ -1,0 +1,13 @@
+<ScreenLayout Kind="ScreenKind.Settings" Gap="20" Scroll="ScreenScroll.List">
+    <Header>
+        <BackNav Href="@BackHref" Label="@BackLabel" />
+    </Header>
+    <ChildContent>
+        <h1 tabindex="-1">@Title</h1>
+        <ScrollArea>
+            <div class="prose">
+                @ChildContent
+            </div>
+        </ScrollArea>
+    </ChildContent>
+</ScreenLayout>

@@ -1,0 +1,30 @@
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--fs-17);
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+input[aria-invalid="true"] {
+    border-color: var(--danger);
+}

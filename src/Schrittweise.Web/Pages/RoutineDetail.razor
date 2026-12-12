@@ -1,0 +1,92 @@
+@page "/routinen/{Id:guid}"
+
+<PageTitle>@(_detail?.Name ?? "Routine") · Schrittweise</PageTitle>
+
+@if (_notFound)
+{
+    <ScreenLayout Kind="ScreenKind.Detail">
+        <BackNav Href="" Label="Zurück zu Heute" />
+        <EmptyState Icon="IconName.Repeat" Title="Diese Routine gibt es nicht mehr." Text="Vielleicht wurde sie gelöscht." />
+    </ScreenLayout>
+}
+else if (_detail is { } routine)
+{
+    <ScreenLayout Kind="ScreenKind.Detail" Gap="24" Scroll="ScreenScroll.List">
+        <ChildContent>
+            <BackNav Href="" Label="Zurück zu Heute">
+                <a href="@($"routinen/{routine.Id}/bearbeiten")">Bearbeiten</a>
+            </BackNav>
+
+            <DetailHeader Overline="Routine" Title="@routine.Name" />
+
+            <div class="facts">
+                <div class="when">
+                    <SvgIcon Name="IconName.Clock" Size="22" />
+                    <span>@routine.Time Uhr, etwa @routine.TotalMinutes Minuten</span>
+                </div>
+                <div class="weekdays">
+                    <span class="visually-hidden">@routine.ScheduleText</span>
+                    @foreach (var chip in routine.Weekdays)
+                    {
+                        <span class="chip @(chip.IsActive ? "active" : null)" aria-hidden="true">@chip.Short</span>
+                    }
+                </div>
+            </div>
+
+            <section class="steps" aria-labelledby="steps-heading">
+                <div class="steps-top">
+                    <div class="steps-head">
+                        <h2 id="steps-heading">Schritte</h2>
+                        @if (routine.IsScheduledToday)
+                        {
+                            <span class="count">@routine.DoneCount von @routine.Steps.Count erledigt</span>
+                        }
+                    </div>
+                    @if (routine.IsScheduledToday)
+                    {
+                        <ProgressSegments States="StepStates" Large="true" />
+                    }
+                </div>
+                <ScrollArea Gap="8">
+                    @foreach (var step in routine.Steps)
+                    {
+                        <StepCheckRow @key="step.Id" Title="@step.Title" State="step.State"
+                                      Meta="@(step.Minutes is { } m ? German.Minutes(m) : null)"
+                                      Disabled="@(!CanToggleSteps)" OnToggle="() => ToggleAsync(step.Id)" />
+                    }
+                </ScrollArea>
+            </section>
+        </ChildContent>
+        <Footer>
+            @if (!routine.IsScheduledToday)
+            {
+                <div class="status-card">
+                    <span class="status-title">Heute nicht dran</span>
+                    <span class="status-text">@routine.NextTimeText</span>
+                </div>
+            }
+            else if (routine.IsSkippedToday)
+            {
+                <div class="status-card">
+                    <span class="status-title">Heute ausgelassen</span>
+                    <span class="status-text">@routine.NextTimeText</span>
+                </div>
+                <ActionButton OnClick="UndoSkipAsync" Variant="ButtonVariant.Outline" Size="ButtonSize.Small">Doch machen</ActionButton>
+            }
+            else if (routine.IsCompleteToday)
+            {
+                <div class="status-card">
+                    <span class="status-title">Für heute geschafft</span>
+                    <span class="status-text">@routine.NextTimeText</span>
+                </div>
+            }
+            else
+            {
+                <ActionButton Href="@($"fokus/routine/{routine.Id}")" Icon="IconName.Play">
+                    @(routine.HasActiveFocus ? "Fokus fortsetzen" : "Fokus starten")
+                </ActionButton>
+                <ActionButton OnClick="SkipAsync" Variant="ButtonVariant.Neutral" Size="ButtonSize.Small">Heute auslassen</ActionButton>
+            }
+        </Footer>
+    </ScreenLayout>
+}

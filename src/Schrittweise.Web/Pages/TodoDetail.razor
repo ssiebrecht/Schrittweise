@@ -1,0 +1,61 @@
+@page "/todos/{Id:guid}"
+
+<PageTitle>@(_detail?.Name ?? "TODO") · Schrittweise</PageTitle>
+
+@if (_notFound)
+{
+    <ScreenLayout Kind="ScreenKind.Detail">
+        <BackNav Href="todos" Label="Zurück zu den TODOs" />
+        <EmptyState Icon="IconName.Todo" Title="Dieses TODO gibt es nicht mehr." Text="Vielleicht wurde es gelöscht." />
+    </ScreenLayout>
+}
+else if (_detail is { } todo)
+{
+    <ScreenLayout Kind="ScreenKind.Detail" Gap="24" Scroll="ScreenScroll.List">
+        <ChildContent>
+            <BackNav Href="todos" Label="Zurück zu den TODOs">
+                <a href="@($"todos/{todo.Id}/bearbeiten")">Bearbeiten</a>
+            </BackNav>
+
+            <DetailHeader Overline="TODO" Title="@todo.Name" />
+
+            <section class="steps" aria-labelledby="steps-heading">
+                <div class="steps-top">
+                    <div class="steps-head">
+                        <h2 id="steps-heading">Schritte</h2>
+                        <span class="count">@todo.DoneCount von @todo.Steps.Count erledigt</span>
+                    </div>
+                    <ProgressSegments States="StepStates" Large="true" Muted="todo.IsCompleted" />
+                </div>
+                <ScrollArea Gap="8">
+                    @foreach (var step in todo.Steps)
+                    {
+                        <StepCheckRow @key="step.Id" Title="@step.Title" State="step.State"
+                                      Meta="@(todo.FocusMode == FocusMode.StepByStep && step.Minutes is { } m ? German.Minutes(m) : null)"
+                                      OnToggle="() => ToggleAsync(step.Id)" />
+                    }
+                </ScrollArea>
+            </section>
+        </ChildContent>
+        <Footer>
+            @if (todo.IsCompleted)
+            {
+                <div class="status-card">
+                    <span class="status-title">Erledigt</span>
+                    <span class="status-text">Gut gemacht. Du findest es unter „Erledigt“ in deinen TODOs.</span>
+                </div>
+                <ActionButton OnClick="ReopenAsync" Variant="ButtonVariant.Outline" Size="ButtonSize.Small">Wieder öffnen</ActionButton>
+            }
+            else if (todo.AllStepsDone)
+            {
+                <ActionButton OnClick="CompleteAsync" Icon="IconName.Check">Als erledigt abhaken</ActionButton>
+            }
+            else
+            {
+                <ActionButton Href="@($"fokus/todo/{todo.Id}")" Icon="IconName.Play">
+                    @(todo.HasActiveFocus ? "Fokus fortsetzen" : "Fokus starten")
+                </ActionButton>
+            }
+        </Footer>
+    </ScreenLayout>
+}

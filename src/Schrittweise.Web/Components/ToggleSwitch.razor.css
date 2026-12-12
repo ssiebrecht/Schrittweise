@@ -1,0 +1,33 @@
+.switch {
+    width: 52px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    border: none;
+    background: none;
+}
+
+.track {
+    width: 52px;
+    height: 32px;
+    padding: 3px;
+    display: flex;
+    justify-content: flex-start;
+    border-radius: 16px;
+    background: var(--border-strong);
+    transition: background-color 0.15s ease;
+}
+
+.track.on {
+    justify-content: flex-end;
+    background: var(--primary);
+}
+
+.knob {
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    background: #FFFFFF;
+}

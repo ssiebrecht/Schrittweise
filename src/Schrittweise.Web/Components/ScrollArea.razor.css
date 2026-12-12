@@ -1,0 +1,27 @@
+.scroll-area {
+    flex: 1 1 auto;
+    /* Below this a list is no longer usable: then the whole screen scrolls instead (small window, very large font). */
+    min-height: calc(9rem * var(--scale));
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-gutter: stable;
+    /* Reach out to the screen's sides (and its bottom edge when there is no footer): the scrollbar sits at the
+       right edge like on a phone, focus rings are not cut off, and the content keeps the width of the fixed parts. */
+    margin: -4px -20px calc(-1 * max(4px, var(--scroll-bleed-bottom, 0px)));
+    padding: 4px max(0px, calc(20px - var(--scrollbar-width, 0px))) max(4px, var(--scroll-bleed-bottom, 0px)) 20px;
+}
+
+.scroll-content {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* An auto margin instead of justify-content: flex-end, so a long list can still be scrolled to its start. */
+.scroll-content.align-end {
+    margin-top: auto;
+}

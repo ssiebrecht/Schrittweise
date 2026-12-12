@@ -1,0 +1,154 @@
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.steps.with-minutes {
+    gap: 6px;
+}
+
+.steps-header {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.label {
+    flex: 1;
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+}
+
+.minutes-head {
+    width: 52px;
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+    text-align: center;
+}
+
+.spacer {
+    width: 44px;
+}
+
+.rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.with-minutes .rows {
+    gap: 6px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 12px;
+}
+
+.row.dragging {
+    opacity: 0.55;
+}
+
+.handle {
+    width: 36px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    cursor: grab;
+}
+
+.with-minutes .handle {
+    width: 32px;
+}
+
+.handle:active {
+    cursor: grabbing;
+}
+
+.title,
+.minutes {
+    min-height: 48px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--fs-16);
+}
+
+.title {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+}
+
+.with-minutes .title {
+    padding: 0 10px;
+}
+
+.minutes {
+    width: 52px;
+    flex-shrink: 0;
+    padding: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.title:focus,
+.minutes:focus {
+    border-color: var(--primary);
+}
+
+.remove {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    background: none;
+    color: var(--muted);
+}
+
+.remove:hover {
+    color: var(--danger);
+}
+
+.add {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 12px;
+    background: none;
+    color: var(--primary);
+    font-size: var(--fs-16);
+    font-weight: 700;
+}
+
+.with-minutes .add {
+    min-height: 44px;
+}
+
+.add:hover {
+    border-color: var(--primary);
+}

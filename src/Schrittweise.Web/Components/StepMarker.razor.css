@@ -1,0 +1,41 @@
+.marker {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dot {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+}
+
+.done {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.skipped {
+    background: var(--border-strong);
+    color: var(--on-primary);
+}
+
+.current {
+    border: 6px solid var(--primary);
+    background: var(--surface);
+}
+
+.current.paused {
+    border-color: var(--border-strong);
+}
+
+.open {
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+}

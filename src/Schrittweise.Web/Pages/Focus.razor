@@ -1,0 +1,40 @@
+@page "/fokus/{Kind}/{Id:guid}"
+
+<PageTitle>@TabTitle</PageTitle>
+
+@if (_notFound)
+{
+    <ScreenLayout Kind="ScreenKind.Detail">
+        <BackNav Href="@BackHref" Label="@BackLabel" />
+        <EmptyState Icon="IconName.Clock" Title="Dieser Fokus-Timer läuft nicht mehr."
+                    Text="Vielleicht wurde er in einem anderen Tab beendet oder die Routine bzw. das TODO gelöscht." />
+    </ScreenLayout>
+}
+else if (_done is { } done)
+{
+    <ScreenLayout Kind="ScreenKind.Detail" Gap="24">
+        <FocusDoneView State="done" />
+    </ScreenLayout>
+}
+else if (_state is { } state)
+{
+    <ScreenLayout Kind="ScreenKind.Detail" Gap="16" Scroll="ScreenScroll.List">
+        <BackNav Href="@BackHref" Label="@BackLabel" />
+        <DetailHeader Overline="Fokus-Timer" Title="@state.Name" Compact="true" />
+
+        @if (state.Mode == FocusMode.StepByStep)
+        {
+            <StepFocusView State="state"
+                           OnComplete="CompleteStepAsync" OnPause="PauseAsync" OnResume="ResumeAsync" OnLater="LaterAsync"
+                           OnExtend="ExtendAsync" OnSkip="SkipStepAsync" OnSelect="SelectStepAsync" />
+        }
+        else
+        {
+            <PomodoroFocusView State="state"
+                               OnPause="PauseAsync" OnResume="ResumeAsync" OnLater="LaterAsync"
+                               OnSkipBreak="SkipBreakAsync" OnToggle="ToggleStepAsync" OnFinish="FinishAsync" />
+        }
+    </ScreenLayout>
+}
+
+<div class="visually-hidden" role="status" aria-live="polite">@_announcement</div>

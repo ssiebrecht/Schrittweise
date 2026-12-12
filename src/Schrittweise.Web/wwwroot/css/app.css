@@ -1,0 +1,273 @@
+/* Schrittweise: global tokens, fonts and the phone frame.
+   Everything else lives in the components' isolated *.razor.css files. */
+
+@font-face {
+    font-family: 'Atkinson Hyperlegible';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/atkinson-hyperlegible-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Atkinson Hyperlegible';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/atkinson-hyperlegible-latin-700.woff2') format('woff2');
+}
+
+:root {
+    /* Colors from the design */
+    --bg: #F2F4F2;
+    --surface: #FBFCFB;
+    --text: #1E2926;
+    --muted: #55625C;
+    --primary: #2C6B6F;
+    --primary-hover: #1F5154;
+    --on-primary: #FFFFFF;
+    --border: #D9E0DB;
+    --border-strong: #7C8A84;
+    --track: #CDD6D1;
+    --seg-bg: #E1E7E3;
+    --tint: #DCE9E7;
+    --done-bar: #8FA8A4;
+    --danger: #A3392B;
+    --break: #7A5C2E;
+    --snack-bg: #1E2926;
+    --snack-link: #8CC5C0;
+    --ring-outer: #E7EEEB;
+    --ring-middle: #D3E3E0;
+
+    --font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Font scale: 1 follows the browser's font size, larger values come from the settings. */
+    --scale: 1;
+}
+
+/* The ramp is declared again on .phone: custom properties are inherited as computed values,
+   so the --scale that MainLayout sets on .phone only takes effect where the ramp is declared. */
+:root,
+.phone {
+
+    /* Type ramp (design px / 16 → rem, so the browser setting is respected) */
+    --fs-13: calc(0.8125rem * var(--scale));
+    --fs-14: calc(0.875rem * var(--scale));
+    --fs-15: calc(0.9375rem * var(--scale));
+    --fs-16: calc(1rem * var(--scale));
+    --fs-17: calc(1.0625rem * var(--scale));
+    --fs-20: calc(1.25rem * var(--scale));
+    --fs-22: calc(1.375rem * var(--scale));
+    --fs-26: calc(1.625rem * var(--scale));
+    --fs-28: calc(1.75rem * var(--scale));
+    --fs-30: calc(1.875rem * var(--scale));
+    --fs-32: calc(2rem * var(--scale));
+    --fs-34: calc(2.125rem * var(--scale));
+    --fs-42: calc(2.625rem * var(--scale));
+    --fs-52: calc(3.25rem * var(--scale));
+    --fs-56: calc(3.5rem * var(--scale));
+
+    --lh-16: calc(1rem * var(--scale));
+    --lh-18: calc(1.125rem * var(--scale));
+    --lh-20: calc(1.25rem * var(--scale));
+    --lh-22: calc(1.375rem * var(--scale));
+    --lh-24: calc(1.5rem * var(--scale));
+    --lh-26: calc(1.625rem * var(--scale));
+    --lh-28: calc(1.75rem * var(--scale));
+    --lh-32: calc(2rem * var(--scale));
+    --lh-34: calc(2.125rem * var(--scale));
+    --lh-36: calc(2.25rem * var(--scale));
+    --lh-38: calc(2.375rem * var(--scale));
+    --lh-40: calc(2.5rem * var(--scale));
+    --lh-50: calc(3.125rem * var(--scale));
+    --lh-56: calc(3.5rem * var(--scale));
+    --lh-60: calc(3.75rem * var(--scale));
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    font-family: var(--font);
+    color: var(--text);
+    background: #C9D1CC;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+}
+
+#app {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* ---------- The phone frame: the app always looks like a phone ---------- */
+
+.phone {
+    position: relative;
+    /* The screen inside the 10px bezel is 390×844, like the artboards. */
+    width: 410px;
+    height: min(864px, calc(100dvh - 48px));
+    min-height: 560px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 48px;
+    border: 10px solid #1A2321;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    box-shadow: 0 30px 60px rgba(30, 41, 38, 0.28), 0 0 0 1px rgba(30, 41, 38, 0.4);
+    isolation: isolate;
+}
+
+/* On a real phone (or a narrow window) the frame goes away. */
+@media (max-width: 460px), (max-height: 600px) and (max-width: 900px) {
+    #app {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .phone {
+        width: 100%;
+        height: 100dvh;
+        min-height: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+a {
+    color: var(--primary);
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---------- Loading and error states (outside of Blazor) ---------- */
+
+.app-loading {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.app-loading-name {
+    font-size: var(--fs-28);
+    line-height: var(--lh-34);
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.app-loading-text {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    z-index: 1000;
+    transform: translateX(-50%);
+    width: min(360px, calc(100% - 32px));
+    padding: 12px 12px 12px 16px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 16px;
+    background: var(--snack-bg);
+    color: #FFFFFF;
+    font-family: var(--font);
+    font-size: 16px;
+}
+
+#blazor-error-ui .reload {
+    margin-left: auto;
+    color: var(--snack-link);
+    font-weight: 700;
+}
+
+#blazor-error-ui .dismiss {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: none;
+    color: #FFFFFF;
+    font-size: 22px;
+}

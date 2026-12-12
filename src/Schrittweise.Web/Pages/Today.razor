@@ -1,0 +1,50 @@
+@page "/"
+
+<PageTitle>Heute · Schrittweise</PageTitle>
+
+<ScreenLayout Kind="ScreenKind.Tab" Gap="20" Scroll="ScreenScroll.List">
+    <ChildContent>
+        @if (_overview is { } overview)
+        {
+            <TitleHeader Title="@overview.Title" Subtitle="@overview.DateText" />
+            <DayStrip Days="overview.Days" OnSelect="SelectDayAsync" />
+
+            @if (!overview.HasAnyRoutine)
+            {
+                <EmptyState Icon="IconName.Repeat" Title="Noch keine Routinen"
+                            Text="Lege deine erste Routine an. Du kannst leer anfangen oder eine Vorlage nehmen." />
+            }
+            else
+            {
+                <section class="routines" aria-labelledby="routines-heading">
+                    <div class="section-head">
+                        <h2 id="routines-heading">@(overview.IsToday ? "Routinen" : "Geplante Routinen")</h2>
+                        <a href="routinen" class="all-link">Alle Routinen</a>
+                    </div>
+
+                    @if (overview.Entries.Count == 0)
+                    {
+                        <p class="nothing">@(overview.IsToday ? "Heute ist keine Routine geplant." : "An diesem Tag ist keine Routine geplant.")</p>
+                    }
+                    else
+                    {
+                        <ScrollArea>
+                            @foreach (var entry in overview.Entries)
+                            {
+                                <TimelineRow @key="entry.RoutineId" Entry="entry" OnSkip="SkipAsync" OnUndoSkip="UndoSkipAsync" />
+                            }
+                        </ScrollArea>
+                    }
+                </section>
+            }
+        }
+    </ChildContent>
+    <Footer>
+        <Snackbar />
+        <ActionButton Href="routinen/neu" Icon="IconName.Plus" Size="ButtonSize.Medium"
+                      Variant="@(_overview is { HasAnyRoutine: false } ? ButtonVariant.Primary : ButtonVariant.Outline)">
+            Neue Routine
+        </ActionButton>
+        <BottomTabs Active="AppTab.Today" />
+    </Footer>
+</ScreenLayout>

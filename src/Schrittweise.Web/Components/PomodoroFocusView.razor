@@ -1,0 +1,54 @@
+<div class="focus-main">
+    <TimerRing Size="220" Tone="Tone" Fraction="State.RemainingFraction" AriaLabel="@RingLabel">
+        <span class="ring-word @WordClass">@RingWord</span>
+        <span class="ring-time @(State.IsPaused ? "muted" : null)">@German.Countdown(State.Remaining)</span>
+        <span class="ring-sub">von @German.Countdown(State.Duration)</span>
+    </TimerRing>
+
+    <div class="phase">
+        <span class="phase-text">@PhaseText</span>
+        <div class="phase-segments" aria-hidden="true">
+            @for (var i = 0; i < State.PhasesPerRound; i++)
+            {
+                <span class="phase-segment @(i < State.CompletedPhases ? "filled" : null)"></span>
+            }
+        </div>
+    </div>
+
+    <div class="button-row">
+        @if (State.AllStepsDone)
+        {
+            <ActionButton OnClick="OnFinish" Icon="IconName.Check" IconStroke="3">@FinishLabel</ActionButton>
+        }
+        else if (State.IsPaused)
+        {
+            <ActionButton OnClick="OnResume" Icon="IconName.Play">Weiter</ActionButton>
+            <ActionButton OnClick="OnLater" Variant="ButtonVariant.Neutral" Inline="true" Class="later">Später weiter</ActionButton>
+        }
+        else if (State.IsBreak)
+        {
+            <ActionButton OnClick="OnSkipBreak">Pause überspringen</ActionButton>
+            <ActionButton OnClick="OnLater" Variant="ButtonVariant.Neutral" Inline="true" Class="later">Später weiter</ActionButton>
+        }
+        else
+        {
+            <ActionButton OnClick="OnPause" Variant="ButtonVariant.Neutral" Icon="IconName.Pause">Pausieren</ActionButton>
+        }
+    </div>
+</div>
+
+<ScrollArea AlignEnd="true">
+    <section class="steps" aria-labelledby="focus-steps-heading">
+        <div class="steps-head">
+            <h2 id="focus-steps-heading">Schritte</h2>
+            <span class="count">@State.DoneCount von @State.Steps.Count erledigt</span>
+        </div>
+        <div class="step-list">
+            @foreach (var row in State.Steps)
+            {
+                <StepCheckRow @key="row.Id" Title="@row.Title" State="row.State" Compact="true"
+                              OnToggle="() => OnToggle.InvokeAsync(row.Id)" />
+            }
+        </div>
+    </section>
+</ScrollArea>

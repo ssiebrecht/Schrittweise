@@ -1,0 +1,88 @@
+<div class="timeline-row status-@StatusName">
+    <div class="time">
+        <span class="clock">@Entry.Time</span>
+        @if (Entry.Status == TimelineStatus.Current)
+        {
+            <span class="tag now">Jetzt</span>
+        }
+        else if (Entry.Status == TimelineStatus.Missed)
+        {
+            <span class="tag">offen</span>
+        }
+    </div>
+
+    <div class="rail" aria-hidden="true">
+        <div class="line @LineClass(Entry.LineAbove, Entry.LineAboveActive)"></div>
+        <div class="node">
+            @if (Entry.Status == TimelineStatus.Done)
+            {
+                <SvgIcon Name="IconName.Check" Size="12" StrokeWidth="4" />
+            }
+            else if (Entry.Status == TimelineStatus.Skipped)
+            {
+                <SvgIcon Name="IconName.Minus" Size="12" StrokeWidth="4" />
+            }
+        </div>
+        <div class="line @LineClass(Entry.LineBelow, Entry.LineBelowActive)"></div>
+    </div>
+
+    <div class="card-wrap">
+        @switch (Entry.Status)
+        {
+            case TimelineStatus.Done:
+                <a href="@DetailHref" class="card column">
+                    <span class="name resolved">@Entry.Name</span>
+                    <span class="meta">@DoneText</span>
+                    <ProgressSegments States="Entry.StepStates" Muted="true" />
+                </a>
+                break;
+
+            case TimelineStatus.Skipped:
+                <div class="card column with-action">
+                    <a href="@DetailHref" class="content">
+                        <span class="name resolved">@Entry.Name</span>
+                        <span class="meta">Heute ausgelassen</span>
+                    </a>
+                    <button type="button" class="text-action" @onclick="() => OnUndoSkip.InvokeAsync(Entry)">Doch machen</button>
+                </div>
+                break;
+
+            case TimelineStatus.Missed:
+                <div class="card row with-action">
+                    <div class="content-column">
+                        <a href="@DetailHref" class="content">
+                            <span class="title-line"><span class="name">@Entry.Name</span><span class="meta">@German.Minutes(Entry.TotalMinutes)</span></span>
+                            <span class="meta">@ProgressText</span>
+                            <ProgressSegments States="Entry.StepStates" />
+                        </a>
+                        <button type="button" class="text-action" @onclick="() => OnSkip.InvokeAsync(Entry)">Heute auslassen</button>
+                    </div>
+                    <a href="@FocusHref" class="play outlined" aria-label="@($"{Entry.Name} jetzt nachholen")">
+                        <SvgIcon Name="IconName.Play" Size="20" />
+                    </a>
+                </div>
+                break;
+
+            case TimelineStatus.Planned:
+                <a href="@DetailHref" class="card column">
+                    <span class="title-line"><span class="name">@Entry.Name</span><span class="meta">@German.Minutes(Entry.TotalMinutes)</span></span>
+                    <span class="meta">@German.Steps(Entry.StepCount)</span>
+                </a>
+                break;
+
+            default:
+                <div class="card row @(Entry.Status == TimelineStatus.Current ? "current" : null)">
+                    <a href="@DetailHref" class="content">
+                        <span class="title-line"><span class="name">@Entry.Name</span><span class="meta">@German.Minutes(Entry.TotalMinutes)</span></span>
+                        <span class="meta">@ProgressText</span>
+                        <ProgressSegments States="Entry.StepStates" />
+                    </a>
+                    <a href="@FocusHref" class="play @(Entry.Status == TimelineStatus.Current ? "filled" : "outlined")"
+                       aria-label="@($"Fokus für {Entry.Name} starten")">
+                        <SvgIcon Name="IconName.Play" Size="20" />
+                    </a>
+                </div>
+                break;
+        }
+    </div>
+</div>

@@ -1,0 +1,5 @@
+<button type="button" class="switch" role="switch" aria-checked="@(Checked ? "true" : "false")" aria-labelledby="@LabelId" @onclick="ToggleAsync">
+    <span class="track @(Checked ? "on" : null)">
+        <span class="knob"></span>
+    </span>
+</button>

@@ -1,0 +1,108 @@
+.reminder {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 22px;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 12px 32px rgba(30, 41, 38, 0.28), 0 0 0 1px rgba(30, 41, 38, 0.08);
+    animation: reminder-in 0.25s ease-out;
+}
+
+.app-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.app-name {
+    flex: 1;
+    font-size: var(--fs-14);
+    line-height: var(--lh-18);
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.when {
+    font-size: var(--fs-14);
+    line-height: var(--lh-18);
+    color: var(--muted);
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.title {
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+}
+
+.body {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.start,
+.later {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 12px;
+    font-size: var(--fs-16);
+    font-weight: 700;
+}
+
+.start {
+    border: none;
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.start:hover {
+    background: var(--primary-hover);
+}
+
+.later {
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+}
+
+@keyframes reminder-in {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

@@ -1,0 +1,36 @@
+.timer-ring {
+    position: relative;
+    flex-shrink: 0;
+}
+
+svg {
+    position: absolute;
+    inset: 0;
+}
+
+.track {
+    stroke: var(--border);
+}
+
+.progress {
+    stroke: var(--primary);
+    transition: stroke-dasharray 0.4s linear;
+}
+
+.tone-paused {
+    stroke: var(--border-strong);
+}
+
+.tone-break {
+    stroke: var(--break);
+}
+
+.center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}

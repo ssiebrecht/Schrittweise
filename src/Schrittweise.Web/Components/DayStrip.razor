@@ -1,0 +1,15 @@
+<nav class="day-strip" aria-label="Tag auswählen">
+    @foreach (var day in Days)
+    {
+        <button type="button" class="day @(day.IsSelected ? "selected" : null) @(day.IsToday ? "today" : null)"
+                aria-pressed="@(day.IsSelected ? "true" : "false")" aria-label="@day.Label"
+                @onclick="() => OnSelect.InvokeAsync(day.Date)">
+            <span class="weekday">@day.WeekdayShort</span>
+            <span class="number">@day.Day</span>
+            @if (day.IsToday)
+            {
+                <span class="dot" aria-hidden="true"></span>
+            }
+        </button>
+    }
+</nav>

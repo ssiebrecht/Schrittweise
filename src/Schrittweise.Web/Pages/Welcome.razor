@@ -1,0 +1,44 @@
+@page "/willkommen"
+
+<PageTitle>Willkommen · Schrittweise</PageTitle>
+
+<ScreenLayout Kind="ScreenKind.Onboarding" Gap="36">
+    <ChildContent>
+        <header class="intro">
+            <h1 tabindex="-1">Willkommen bei Schrittweise</h1>
+            <p>Dein Tag in kleinen Schritten. Ohne Druck.</p>
+        </header>
+
+        <ul class="features">
+            <li>
+                <span class="feature-icon" aria-hidden="true"><SvgIcon Name="IconName.Repeat" Size="22" /></span>
+                <span class="feature-text">
+                    <span class="feature-title">Routinen</span>
+                    <span class="feature-note">Wiederkehrendes mit Uhrzeit und Wochentagen.</span>
+                </span>
+            </li>
+            <li>
+                <span class="feature-icon" aria-hidden="true"><SvgIcon Name="IconName.Todo" Size="22" /></span>
+                <span class="feature-text">
+                    <span class="feature-title">TODOs</span>
+                    <span class="feature-note">Einmalige Aufgaben, wann es dir passt.</span>
+                </span>
+            </li>
+            <li>
+                <span class="feature-icon" aria-hidden="true"><SvgIcon Name="IconName.Clock" Size="22" /></span>
+                <span class="feature-text">
+                    <span class="feature-title">Fokus-Timer</span>
+                    <span class="feature-note">Für beides. Mit Pomodoro oder Schritt für Schritt.</span>
+                </span>
+            </li>
+        </ul>
+    </ChildContent>
+    <Footer>
+        <ActionButton OnClick="StartAsync" Disabled="_busy">Los geht's</ActionButton>
+        <p class="legal">
+            <a href="datenschutz">Datenschutz</a>
+            <span aria-hidden="true">·</span>
+            <a href="impressum">Impressum</a>
+        </p>
+    </Footer>
+</ScreenLayout>

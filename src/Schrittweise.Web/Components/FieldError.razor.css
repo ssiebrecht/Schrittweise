@@ -1,0 +1,6 @@
+.field-error {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+    color: var(--danger);
+}

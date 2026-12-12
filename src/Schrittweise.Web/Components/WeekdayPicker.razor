@@ -1,0 +1,14 @@
+<div class="field">
+    <span id="@_labelId" class="label">Wochentage</span>
+    <div class="days" role="group" aria-labelledby="@_labelId" aria-describedby="@ErrorId">
+        @foreach (var day in German.Week)
+        {
+            var isOn = Selected.Contains(day);
+            <button type="button" class="day @(isOn ? "on" : null)" aria-label="@German.DayName(day)"
+                    aria-pressed="@(isOn ? "true" : "false")" @onclick="() => ToggleAsync(day)">
+                @German.DayShort(day)
+            </button>
+        }
+    </div>
+    <FieldError Id="@ErrorId" Message="@Error" />
+</div>

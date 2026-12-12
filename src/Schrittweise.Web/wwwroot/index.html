@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Schrittweise: Routinen, TODOs und ein ruhiger Fokus-Timer. Alles bleibt in deinem Browser." />
+    <meta name="theme-color" content="#2C6B6F" />
+    <title>Schrittweise</title>
+    <base href="/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/atkinson-hyperlegible-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" id="webassembly" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="Schrittweise.Web.styles.css" />
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="phone">
+            <div class="app-loading" role="status">
+                <span class="app-loading-name">Schrittweise</span>
+                <span class="app-loading-text">Wird geladen …</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui" role="alert">
+        Da ist etwas schiefgelaufen.
+        <a href="" class="reload">Neu laden</a>
+        <button type="button" class="dismiss" aria-label="Schließen">×</button>
+    </div>
+
+    <script>
+        // Width of a thin scrollbar as --scrollbar-width: 0 where scrollbars overlay the content (phones, macOS).
+        // Lists use it to put their scrollbar at the screen's edge without narrowing the content. Zooming changes it.
+        (function () {
+            function measure() {
+                var probe = document.createElement('div');
+                probe.style.cssText = 'position:absolute;top:-200px;width:100px;height:100px;visibility:hidden;' +
+                    'overflow:scroll;scrollbar-width:thin;scrollbar-color:#7C8A84 transparent';
+                var inner = document.createElement('div');
+                inner.style.height = '1px';
+                probe.appendChild(inner);
+                document.body.appendChild(probe);
+                // Bounding boxes instead of clientWidth: at 125 % display scaling the bar is 10.4px, not 10 or 11.
+                var width = probe.getBoundingClientRect().width - inner.getBoundingClientRect().width;
+                document.documentElement.style.setProperty('--scrollbar-width', Math.max(0, width) + 'px');
+                probe.remove();
+            }
+            measure();
+            window.addEventListener('resize', measure);
+        })();
+
+        // Firefox only starts a drag when data is set; Blazor cannot do that itself.
+        document.addEventListener('dragstart', function (e) {
+            if (e.target && e.target.closest && e.target.closest('[data-drag-handle]') && e.dataTransfer) {
+                e.dataTransfer.setData('text/plain', '');
+                e.dataTransfer.effectAllowed = 'move';
+            }
+        }, true);
+
+        // Arrow keys on a drag handle move the step (handled in Blazor) instead of scrolling.
+        document.addEventListener('keydown', function (e) {
+            if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && e.target && e.target.closest && e.target.closest('[data-drag-handle]')) {
+                e.preventDefault();
+            }
+        }, true);
+    </script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+.snackbar-region:empty {
+    display: none;
+}
+
+.snackbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 6px 6px 6px 16px;
+    border-radius: 16px;
+    background: var(--snack-bg);
+    color: #FFFFFF;
+    animation: snackbar-in 0.2s ease-out;
+}
+
+.text {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--fs-16);
+    line-height: var(--lh-22);
+}
+
+.action {
+    min-height: 44px;
+    flex-shrink: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    border: none;
+    border-radius: 12px;
+    background: none;
+    color: var(--snack-link);
+    font-size: var(--fs-16);
+    font-weight: 700;
+}
+
+.action:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.action:focus-visible {
+    outline-color: var(--snack-link);
+}
+
+@keyframes snackbar-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

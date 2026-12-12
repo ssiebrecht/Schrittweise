@@ -1,0 +1,68 @@
+h1 {
+    font-size: var(--fs-30);
+    line-height: var(--lh-36);
+    font-weight: 700;
+}
+
+h1:focus {
+    outline: none;
+}
+
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.switch-label {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+}
+
+.state {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
+}
+
+.state-title {
+    font-weight: 700;
+}
+
+.state-text {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}
+
+.check-again {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 8px 16px;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.check-again span {
+    flex: 1;
+}
+
+.check-again:hover {
+    background: #F5F7F5;
+}
+
+.footnote {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}

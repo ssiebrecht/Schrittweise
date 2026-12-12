@@ -1,0 +1,56 @@
+/* Takes the room below the title; only the steps in it scroll. */
+.steps {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.steps-top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.steps-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+h2 {
+    font-size: var(--fs-20);
+    line-height: var(--lh-26);
+    font-weight: 700;
+}
+
+.count {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}
+
+.status-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.status-title {
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+}
+
+.status-text {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}

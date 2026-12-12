@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+    <File Path=".github/workflows/deploy.yml" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Schrittweise.Domain/Schrittweise.Domain.csproj" />
+    <Project Path="src/Schrittweise.Application/Schrittweise.Application.csproj" />
+    <Project Path="src/Schrittweise.Infrastructure/Schrittweise.Infrastructure.csproj" />
+    <Project Path="src/Schrittweise.Web/Schrittweise.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Schrittweise.Domain.Tests/Schrittweise.Domain.Tests.csproj" />
+    <Project Path="tests/Schrittweise.Application.Tests/Schrittweise.Application.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,58 @@
+<div class="steps @(ShowMinutes ? "with-minutes" : null)">
+    <div class="steps-header">
+        <span id="@_labelId" class="label">Schritte</span>
+        @if (ShowMinutes)
+        {
+            <span class="minutes-head">Min.</span>
+            <span class="spacer"></span>
+        }
+    </div>
+
+    <ol class="rows" aria-labelledby="@_labelId">
+        @for (var i = 0; i < Items.Count; i++)
+        {
+            var item = Items[i];
+            var number = i + 1;
+            <li @key="item.Key"
+                class="row @(item.Key == _draggedKey ? "dragging" : null)"
+                @ondragenter="() => DragOver(item)"
+                @ondragover:preventDefault
+                @ondrop="EndDrag"
+                @ondrop:preventDefault>
+                <button type="button" class="handle" draggable="true" data-drag-handle
+                        aria-label="@($"Schritt {number} verschieben")"
+                        aria-describedby="@_moveHintId"
+                        @ondragstart="() => StartDrag(item)"
+                        @ref="_handles[item.Key]"
+                        @ondragend="EndDrag"
+                        @onkeydown="e => MoveWithKeyboard(e, item)">
+                    <SvgIcon Name="IconName.Drag" Size="22" StrokeWidth="2" />
+                </button>
+                <input type="text" class="title" aria-label="@($"Schritt {number}")"
+                       placeholder="@(i == 0 ? "Erster Schritt" : null)"
+                       maxlength="80" autocomplete="off"
+                       @ref="_titleInputs[item.Key]"
+                       @bind="item.Title" @bind:event="oninput" />
+                @if (ShowMinutes)
+                {
+                    <input type="text" inputmode="numeric" class="minutes" maxlength="3" autocomplete="off"
+                           aria-label="@($"Dauer von Schritt {number} in Minuten")"
+                           @bind="item.MinutesText" @bind:event="oninput" />
+                }
+                <button type="button" class="remove" aria-label="@($"Schritt {number} entfernen")" @onclick="() => RemoveAsync(item)">
+                    <SvgIcon Name="IconName.Close" Size="20" />
+                </button>
+            </li>
+        }
+    </ol>
+
+    <span id="@_moveHintId" class="visually-hidden">Mit Pfeil nach oben und unten verschieben.</span>
+    <span class="visually-hidden" role="status">@_announcement</span>
+
+    <FieldError Message="@Error" />
+
+    <button type="button" class="add" @onclick="AddAsync">
+        <SvgIcon Name="IconName.Plus" Size="18" />
+        <span>Schritt hinzufügen</span>
+    </button>
+</div>

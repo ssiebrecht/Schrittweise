@@ -1,0 +1,10 @@
+<nav class="bottom-tabs" aria-label="Bereiche">
+    <a href="" class="tab @(Active == AppTab.Today ? "active" : null)" aria-current="@(Active == AppTab.Today ? "page" : null)">
+        <SvgIcon Name="IconName.Calendar" Size="20" />
+        <span>Heute</span>
+    </a>
+    <a href="todos" class="tab @(Active == AppTab.Todos ? "active" : null)" aria-current="@(Active == AppTab.Todos ? "page" : null)">
+        <SvgIcon Name="IconName.Todo" Size="20" />
+        <span>TODOs</span>
+    </a>
+</nav>

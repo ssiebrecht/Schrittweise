@@ -1,0 +1,102 @@
+.title {
+    font-size: var(--fs-30);
+    line-height: var(--lh-36);
+    font-weight: 700;
+}
+
+.title:focus {
+    outline: none;
+}
+
+.blank {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 16px 10px 10px;
+    border: 1.5px solid var(--primary);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.blank:hover {
+    background: #F5F9F8;
+    color: var(--text);
+}
+
+.blank-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: var(--tint);
+    color: var(--primary);
+}
+
+.blank-label {
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+}
+
+/* Takes the room below "Leer anfangen"; only the templates in it scroll. */
+.templates {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h2 {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.template {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.template:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+}
+
+.template ::deep .svg-icon {
+    color: var(--muted);
+}
+
+.text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.name {
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+}
+
+.summary {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}

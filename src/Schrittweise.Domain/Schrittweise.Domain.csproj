@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Schrittweise.Domain</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ErrorOr" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Schrittweise.Infrastructure" />
+    <InternalsVisibleTo Include="Schrittweise.Domain.Tests" />
+    <InternalsVisibleTo Include="Schrittweise.Application.Tests" />
+  </ItemGroup>
+
+</Project>

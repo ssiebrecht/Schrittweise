@@ -1,0 +1,18 @@
+@if (Scheduler.Current is { } reminder)
+{
+    <section class="reminder" role="alertdialog" aria-labelledby="reminder-title" aria-describedby="reminder-body">
+        <div class="app-line">
+            <span class="app-icon" aria-hidden="true"><SvgIcon Name="IconName.Check" Size="14" /></span>
+            <span class="app-name">Schrittweise</span>
+            <span class="when">jetzt</span>
+        </div>
+        <div class="message">
+            <span id="reminder-title" class="title">@reminder.Name</span>
+            <span id="reminder-body" class="body">@reminder.Body</span>
+        </div>
+        <div class="actions">
+            <button type="button" class="start" @onclick="() => Start(reminder)">Starten</button>
+            <button type="button" class="later" @onclick="Scheduler.Snooze">In 10 Minuten</button>
+        </div>
+    </section>
+}

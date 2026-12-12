@@ -1,0 +1,84 @@
+.intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h1 {
+    font-size: var(--fs-32);
+    line-height: var(--lh-38);
+    font-weight: 700;
+}
+
+h1:focus {
+    outline: none;
+}
+
+.intro p {
+    font-size: var(--fs-17);
+    line-height: var(--lh-24);
+    color: var(--muted);
+}
+
+.features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.feature-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: var(--tint);
+    color: var(--primary);
+}
+
+.feature-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.feature-title {
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+}
+
+.feature-note {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}
+
+.legal {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}
+
+.legal a {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted);
+}

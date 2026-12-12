@@ -1,0 +1,65 @@
+@page "/routinen"
+
+<PageTitle>Routinen · Schrittweise</PageTitle>
+
+<ScreenLayout Kind="ScreenKind.Detail" Gap="24" Scroll="ScreenScroll.List">
+    <ChildContent>
+        <BackNav Href="" Label="Zurück zu Heute" />
+        <h1 tabindex="-1" class="title">Routinen</h1>
+
+        @if (_list is { } list)
+        {
+            @if (list.Today.Count == 0 && list.OtherDays.Count == 0)
+            {
+                <EmptyState Icon="IconName.Repeat" Title="Noch keine Routinen"
+                            Text="Lege deine erste Routine an. Du kannst leer anfangen oder eine Vorlage nehmen." />
+            }
+            else
+            {
+                <ScrollArea Gap="24">
+                    @if (list.Today.Count > 0)
+                    {
+                        <section class="group" aria-labelledby="today-heading">
+                            <h2 id="today-heading">Heute dran</h2>
+                            @foreach (var item in list.Today)
+                            {
+                                <a @key="item.Id" href="@($"routinen/{item.Id}")" class="routine-card">
+                                    <span class="time">@item.Time</span>
+                                    <span class="text">
+                                        <span class="name">@item.Name</span>
+                                        <span class="schedule">@item.ScheduleText</span>
+                                    </span>
+                                    <SvgIcon Name="IconName.Chevron" Size="20" />
+                                </a>
+                            }
+                        </section>
+                    }
+
+                    @if (list.OtherDays.Count > 0)
+                    {
+                        <section class="group" aria-labelledby="other-heading">
+                            <h2 id="other-heading">An anderen Tagen</h2>
+                            @foreach (var item in list.OtherDays)
+                            {
+                                <a @key="item.Id" href="@($"routinen/{item.Id}")" class="routine-card">
+                                    <span class="time">@item.Time</span>
+                                    <span class="text">
+                                        <span class="name">@item.Name</span>
+                                        <span class="schedule">@item.ScheduleText</span>
+                                    </span>
+                                    <SvgIcon Name="IconName.Chevron" Size="20" />
+                                </a>
+                            }
+                        </section>
+                    }
+                </ScrollArea>
+            }
+        }
+    </ChildContent>
+    <Footer>
+        <Snackbar />
+        <ActionButton Href="routinen/neu" Icon="IconName.Plus" Size="ButtonSize.Medium" Variant="ButtonVariant.Outline">
+            Neue Routine
+        </ActionButton>
+    </Footer>
+</ScreenLayout>

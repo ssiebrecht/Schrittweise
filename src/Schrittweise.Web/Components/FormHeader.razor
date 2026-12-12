@@ -1,0 +1,10 @@
+<header class="form-header">
+    <div class="actions">
+        <a href="@CancelHref" class="cancel">Abbrechen</a>
+        @if (OnDelete.HasDelegate)
+        {
+            <button type="button" class="delete" @onclick="OnDelete">Löschen</button>
+        }
+    </div>
+    <h1 tabindex="-1">@Title</h1>
+</header>

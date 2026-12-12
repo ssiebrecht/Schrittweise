@@ -1,0 +1,49 @@
+h1 {
+    font-size: var(--fs-30);
+    line-height: var(--lh-36);
+    font-weight: 700;
+}
+
+h1:focus {
+    outline: none;
+}
+
+.prose {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: var(--fs-17);
+    line-height: var(--lh-24);
+}
+
+.prose ::deep h2 {
+    margin-top: 12px;
+    font-size: var(--fs-20);
+    line-height: var(--lh-26);
+    font-weight: 700;
+}
+
+.prose ::deep p,
+.prose ::deep address {
+    font-style: normal;
+}
+
+.prose ::deep ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 22px;
+}
+
+.prose ::deep .lead {
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.prose ::deep a {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}

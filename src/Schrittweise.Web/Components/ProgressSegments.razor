@@ -1,0 +1,6 @@
+<div class="segments @(Large ? "large" : null)" aria-hidden="true">
+    @foreach (var state in States)
+    {
+        <div class="segment @ClassFor(state)"></div>
+    }
+</div>

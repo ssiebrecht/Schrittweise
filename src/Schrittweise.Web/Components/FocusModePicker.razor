@@ -1,0 +1,14 @@
+<div class="field">
+    <span id="@_labelId" class="label">Fokus-Timer</span>
+    <div class="segmented" role="group" aria-labelledby="@_labelId">
+        <button type="button" class="segment @(Value == FocusMode.Pomodoro ? "active" : null)"
+                aria-pressed="@(Value == FocusMode.Pomodoro ? "true" : "false")" @onclick="() => SelectAsync(FocusMode.Pomodoro)">
+            Pomodoro
+        </button>
+        <button type="button" class="segment @(Value == FocusMode.StepByStep ? "active" : null)"
+                aria-pressed="@(Value == FocusMode.StepByStep ? "true" : "false")" @onclick="() => SelectAsync(FocusMode.StepByStep)">
+            Schritt für Schritt
+        </button>
+    </div>
+    <span class="hint">@Hint</span>
+</div>

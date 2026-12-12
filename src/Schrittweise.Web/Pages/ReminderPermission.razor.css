@@ -1,0 +1,59 @@
+.bell {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 32px;
+    background: var(--tint);
+    color: var(--primary);
+}
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h1 {
+    font-size: var(--fs-30);
+    line-height: var(--lh-36);
+    font-weight: 700;
+}
+
+h1:focus {
+    outline: none;
+}
+
+.intro p {
+    font-size: var(--fs-17);
+    line-height: var(--lh-24);
+    color: var(--muted);
+}
+
+.example {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.example-label {
+    font-size: var(--fs-14);
+    line-height: var(--lh-18);
+    color: var(--muted);
+}
+
+.example-title {
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+}
+
+.example-body {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+}

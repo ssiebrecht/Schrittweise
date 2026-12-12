@@ -1,0 +1,20 @@
+<div class="timer-ring" style="width: @(Size)px; height: @(Size)px">
+    <svg role="img" aria-label="@AriaLabel" width="@Size" height="@Size" viewBox="0 0 @Size @Size">
+        @if (Tone == RingTone.Full)
+        {
+            <circle cx="@Center" cy="@Center" r="@Radius" fill="none" class="progress tone-full" stroke-width="12"></circle>
+        }
+        else
+        {
+            <circle cx="@Center" cy="@Center" r="@Radius" fill="none" class="track" stroke-width="12"></circle>
+            @if (Fraction > 0)
+            {
+                <circle cx="@Center" cy="@Center" r="@Radius" fill="none" class="progress tone-@Tone.ToString().ToLowerInvariant()"
+                        stroke-width="12" stroke-linecap="round" stroke-dasharray="@DashArray" transform="rotate(-90 @Center @Center)"></circle>
+            }
+        }
+    </svg>
+    <div class="center" aria-hidden="true">
+        @ChildContent
+    </div>
+</div>

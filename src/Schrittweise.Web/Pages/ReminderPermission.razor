@@ -1,0 +1,31 @@
+@page "/erinnerungen"
+
+<PageTitle>Erinnerungen · Schrittweise</PageTitle>
+
+<ScreenLayout Kind="ScreenKind.Onboarding" Gap="28">
+    <ChildContent>
+        <span class="bell" aria-hidden="true"><SvgIcon Name="IconName.Bell" Size="30" /></span>
+
+        <header class="intro">
+            <h1 tabindex="-1">Sollen wir dich erinnern?</h1>
+            <p>
+                Deine Routine ist gespeichert. Zur Uhrzeit kommt eine Benachrichtigung, wenn du das erlaubst.
+                Du kannst es später für jede Routine einzeln abschalten.
+            </p>
+            <p>Das klappt, solange Schrittweise in einem Browser-Tab geöffnet ist.</p>
+        </header>
+
+        @if (_example is { } example)
+        {
+            <div class="example">
+                <span class="example-label">So sieht eine Erinnerung aus</span>
+                <span class="example-title">@example.Title</span>
+                <span class="example-body">@example.Body</span>
+            </div>
+        }
+    </ChildContent>
+    <Footer>
+        <ActionButton OnClick="AllowAsync" Disabled="_busy">Erinnerungen erlauben</ActionButton>
+        <ActionButton OnClick="DeclineAsync" Disabled="_busy" Variant="ButtonVariant.Text" Size="ButtonSize.Medium">Jetzt nicht</ActionButton>
+    </Footer>
+</ScreenLayout>

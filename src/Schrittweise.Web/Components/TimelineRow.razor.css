@@ -1,0 +1,240 @@
+.timeline-row {
+    display: flex;
+    align-items: stretch;
+}
+
+/* Time column */
+.time {
+    /* 48px in the design; grows with the font size so "07:00" never gets cut off. */
+    width: calc(3rem * var(--scale));
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.clock {
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.status-done .clock,
+.status-skipped .clock {
+    color: var(--muted);
+}
+
+.tag {
+    font-size: var(--fs-14);
+    line-height: var(--lh-18);
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.tag.now {
+    color: var(--primary);
+}
+
+/* Rail with node */
+.rail {
+    width: 20px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.line {
+    flex: 1;
+    width: 2px;
+    background: var(--track);
+}
+
+.line.active {
+    background: var(--primary);
+}
+
+.line.none {
+    background: transparent;
+}
+
+.node {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    border: 2px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--on-primary);
+}
+
+.status-done .node {
+    border: none;
+    background: var(--primary);
+}
+
+.status-current .node {
+    border: 5px solid var(--primary);
+    background: var(--surface);
+}
+
+.status-missed .node {
+    border-style: dashed;
+}
+
+.status-skipped .node {
+    border: none;
+    background: var(--border-strong);
+}
+
+/* Card */
+.card-wrap {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 0 5px 10px;
+}
+
+.card {
+    display: flex;
+    gap: 10px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+a.card:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+}
+
+.card.column {
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card.row {
+    align-items: center;
+}
+
+.card.current {
+    border: 2px solid var(--primary);
+}
+
+.card.with-action {
+    padding-bottom: 8px;
+}
+
+.card.row.with-action {
+    align-items: flex-start;
+}
+
+.content-column {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.content:hover {
+    color: var(--text);
+}
+
+.content:hover .name {
+    text-decoration: underline;
+}
+
+.title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 8px;
+}
+
+.name {
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+.name.resolved {
+    color: var(--muted);
+}
+
+.meta {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.card ::deep .segments {
+    margin-top: 4px;
+}
+
+.text-action {
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+}
+
+.text-action:hover {
+    text-decoration: underline;
+}
+
+.play {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+}
+
+.play.filled {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.play.filled:hover {
+    background: var(--primary-hover);
+    color: var(--on-primary);
+}
+
+.play.outlined {
+    background: var(--surface);
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+}
+
+.play.outlined:hover {
+    background: var(--tint);
+}

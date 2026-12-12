@@ -1,0 +1,62 @@
+@page "/einstellungen"
+
+<PageTitle>Einstellungen · Schrittweise</PageTitle>
+
+<ScreenLayout Kind="ScreenKind.Settings" Gap="20" Scroll="ScreenScroll.List">
+    <Header>
+        <BackNav Href="" Label="Zurück zu Heute" />
+    </Header>
+    <ChildContent>
+        <h1 tabindex="-1">Einstellungen</h1>
+
+        @if (State.Settings is { } settings)
+        {
+            <ScrollArea Gap="20">
+                <div class="block">
+                    <SettingsSection Title="Erinnerungen">
+                        @if (_permission == NotificationPermission.Denied)
+                        {
+                            <SettingsRow>
+                                <span class="state">
+                                    <span class="state-title">Im Browser blockiert</span>
+                                    <span class="state-text">
+                                        Deine Routinen bleiben unverändert. Erlaube Benachrichtigungen für diese Seite in den
+                                        Website-Einstellungen deines Browsers, meist über das Symbol links neben der Adresse.
+                                    </span>
+                                </span>
+                            </SettingsRow>
+                            <button type="button" class="check-again" @onclick="CheckPermissionAsync">
+                                <span>Erneut prüfen</span>
+                                <SvgIcon Name="IconName.Chevron" Size="18" />
+                            </button>
+                        }
+                        else
+                        {
+                            <SettingsRow>
+                                <span id="set-reminders" class="switch-label">Erinnerungen erlauben</span>
+                                <ToggleSwitch LabelId="set-reminders" Checked="settings.RemindersEnabled" CheckedChanged="SetRemindersAsync" />
+                            </SettingsRow>
+                        }
+                    </SettingsSection>
+                    <p class="footnote">@ReminderFootnote</p>
+                </div>
+
+                <SettingsSection Title="Pomodoro">
+                    <SettingsRow Href="einstellungen/pomodoro/fokusphase" Label="Fokusphase" Value="@German.Minutes(settings.FocusMinutes)" />
+                    <SettingsRow Href="einstellungen/pomodoro/kurze-pause" Label="Kurze Pause" Value="@German.Minutes(settings.ShortBreakMinutes)" />
+                    <SettingsRow Href="einstellungen/pomodoro/lange-pause" Label="Lange Pause" Value="@German.Minutes(settings.LongBreakMinutes)" />
+                    <SettingsRow Href="einstellungen/pomodoro/lange-pause-nach" Label="Lange Pause nach" Value="@($"{settings.LongBreakAfter} Fokusphasen")" />
+                </SettingsSection>
+
+                <SettingsSection Title="Darstellung">
+                    <SettingsRow Href="einstellungen/schriftgroesse" Label="Schriftgröße" Value="@FontSizes.Label(settings.FontSize)" />
+                </SettingsSection>
+
+                <SettingsSection Title="Rechtliches">
+                    <SettingsRow Href="datenschutz" Label="Datenschutz" />
+                    <SettingsRow Href="impressum" Label="Impressum" />
+                </SettingsSection>
+            </ScrollArea>
+        }
+    </ChildContent>
+</ScreenLayout>

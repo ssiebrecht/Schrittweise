@@ -1,0 +1,32 @@
+@page "/routinen/neu"
+
+<PageTitle>Neue Routine · Schrittweise</PageTitle>
+
+<ScreenLayout Kind="ScreenKind.Detail" Gap="20" Scroll="ScreenScroll.List">
+    <BackNav Href="" Label="Zurück zu Heute" />
+    <h1 tabindex="-1" class="title">Neue Routine</h1>
+
+    <a href="routinen/neu/formular" class="blank">
+        <span class="blank-icon" aria-hidden="true"><SvgIcon Name="IconName.Plus" Size="22" /></span>
+        <span class="blank-label">Leer anfangen</span>
+    </a>
+
+    @if (_templates.Count > 0)
+    {
+        <section class="templates" aria-labelledby="templates-heading">
+            <h2 id="templates-heading">Oder mit einer Vorlage starten</h2>
+            <ScrollArea Gap="10">
+                @foreach (var template in _templates)
+                {
+                    <a @key="template.Key" href="@($"routinen/neu/formular?vorlage={Uri.EscapeDataString(template.Key)}")" class="template">
+                        <span class="text">
+                            <span class="name">@template.Name</span>
+                            <span class="summary">@template.Summary</span>
+                        </span>
+                        <SvgIcon Name="IconName.Chevron" Size="20" />
+                    </a>
+                }
+            </ScrollArea>
+        </section>
+    }
+</ScreenLayout>

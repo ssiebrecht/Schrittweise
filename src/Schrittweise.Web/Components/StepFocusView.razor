@@ -1,0 +1,77 @@
+<div class="focus-main">
+    <div class="current @(State.IsPaused ? "paused" : null)">
+        <span class="current-label">Schritt @State.CurrentStepNumber von @State.Steps.Count</span>
+        <span class="current-title">@State.CurrentStepTitle</span>
+    </div>
+
+    @if (State.IsOvertime && !State.IsPaused)
+    {
+        <TimerRing Size="200" Tone="RingTone.Full" Fraction="1" AriaLabel="@RingLabel">
+            <span class="ring-word">Zeit ist um</span>
+            <span class="ring-overtime">+@German.Elapsed(State.Overtime)</span>
+            <span class="ring-sub">Kein Stress.</span>
+        </TimerRing>
+    }
+    else
+    {
+        <TimerRing Size="200" Tone="@(State.IsPaused ? RingTone.Paused : RingTone.Focus)" Fraction="State.RemainingFraction" AriaLabel="@RingLabel">
+            @if (State.IsPaused)
+            {
+                <span class="ring-word muted">Pausiert</span>
+            }
+            <span class="ring-time @(State.IsPaused ? "muted" : null)">@German.Countdown(State.Remaining)</span>
+            <span class="ring-sub">von @German.Countdown(State.Duration)</span>
+        </TimerRing>
+    }
+
+    @if (State.IsPaused)
+    {
+        <span class="status">Die Zeit steht. Mach weiter, wenn du so weit bist.</span>
+        <div class="button-row">
+            <ActionButton OnClick="OnResume" Icon="IconName.Play">Weiter</ActionButton>
+            <ActionButton OnClick="OnLater" Variant="ButtonVariant.Neutral" Inline="true" Class="later">Später weiter</ActionButton>
+        </div>
+    }
+    else
+    {
+        <div class="button-row">
+            <ActionButton OnClick="OnComplete" Icon="IconName.Check" IconStroke="3">Schritt erledigt</ActionButton>
+            <ActionButton OnClick="OnPause" Variant="ButtonVariant.Neutral" Inline="true" Icon="IconName.Pause" IconSize="22"
+                          AriaLabel="Pausieren" Class="square" />
+        </div>
+        <div class="button-row">
+            <ActionButton OnClick="OnExtend" Variant="ButtonVariant.Neutral" Size="ButtonSize.Compact"
+                          AriaLabel="5 Minuten mehr für diesen Schritt">+5 Min</ActionButton>
+            <ActionButton OnClick="OnSkip" Variant="ButtonVariant.Neutral" Size="ButtonSize.Compact" Disabled="@(!State.CanSkip)"
+                          AriaLabel="@SkipLabel">Überspringen</ActionButton>
+        </div>
+    }
+</div>
+
+<ScrollArea Gap="6" AlignEnd="true">
+    @if (!State.IsPaused)
+    {
+        <span class="hint">Schritt antippen, um ihn vorzuziehen.</span>
+    }
+    @foreach (var row in State.Steps)
+    {
+        var pickable = !State.IsPaused && !row.IsCurrent && row.State != StepState.Done;
+        var css = $"row {(row.IsCurrent ? "current-row" : null)} {(row.State == StepState.Open && !row.IsCurrent ? null : "resolved")} {(State.IsPaused ? "static" : null)}";
+        @if (pickable)
+        {
+            <button @key="row.Id" type="button" class="@css" aria-label="@RowLabel(row)" @onclick="() => OnSelect.InvokeAsync(row.Id)">
+                <StepMarker Row="row" Paused="State.IsPaused" />
+                <span class="row-title">@row.Title</span>
+                <span class="row-meta">@RowMeta(row)</span>
+            </button>
+        }
+        else
+        {
+            <div @key="row.Id" class="@css" aria-label="@RowLabel(row)" role="group">
+                <StepMarker Row="row" Paused="State.IsPaused" />
+                <span class="row-title">@row.Title</span>
+                <span class="row-meta">@RowMeta(row)</span>
+            </div>
+        }
+    }
+</ScrollArea>

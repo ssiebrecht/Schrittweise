@@ -1,0 +1,63 @@
+@page "/todos"
+
+<PageTitle>TODOs · Schrittweise</PageTitle>
+
+<ScreenLayout Kind="ScreenKind.Tab" Gap="20" Scroll="ScreenScroll.List">
+    <ChildContent>
+        @if (_list is { } list)
+        {
+            <TitleHeader Title="TODOs" Subtitle="@(list.Open.Count == 0 ? "Nichts offen" : $"{list.Open.Count} offen")" />
+
+            @if (IsEmpty)
+            {
+                <EmptyState Icon="IconName.Todo" Title="Noch keine TODOs"
+                            Text="Schreib auf, was du erledigen möchtest, und teile es in kleine Schritte." />
+            }
+            else
+            {
+                <ScrollArea Gap="20">
+                    @if (list.Open.Count > 0)
+                    {
+                        <section class="group" aria-label="Offen">
+                            @foreach (var todo in list.Open)
+                            {
+                                <div @key="todo.Id" class="todo-card">
+                                    <a href="@($"todos/{todo.Id}")" class="content">
+                                        <span class="name">@todo.Name</span>
+                                        <span class="meta">@todo.DoneCount von @todo.StepCount @German.StepsDative(todo.StepCount)</span>
+                                        <ProgressSegments States="todo.StepStates" />
+                                    </a>
+                                    <a href="@($"fokus/todo/{todo.Id}")" class="play" aria-label="@($"Fokus für {todo.Name} starten")">
+                                        <SvgIcon Name="IconName.Play" Size="20" />
+                                    </a>
+                                </div>
+                            }
+                        </section>
+                    }
+
+                    @if (list.Done.Count > 0)
+                    {
+                        <section class="group" aria-labelledby="done-heading">
+                            <h2 id="done-heading">Erledigt</h2>
+                            @foreach (var todo in list.Done)
+                            {
+                                <a @key="todo.Id" href="@($"todos/{todo.Id}")" class="done-row">
+                                    <span class="done-mark" aria-hidden="true"><SvgIcon Name="IconName.Check" Size="14" /></span>
+                                    <span class="done-name">@todo.Name</span>
+                                </a>
+                            }
+                        </section>
+                    }
+                </ScrollArea>
+            }
+        }
+    </ChildContent>
+    <Footer>
+        <Snackbar />
+        <ActionButton Href="todos/neu" Icon="IconName.Plus" Size="ButtonSize.Medium"
+                      Variant="@(IsEmpty ? ButtonVariant.Primary : ButtonVariant.Outline)">
+            Neues TODO
+        </ActionButton>
+        <BottomTabs Active="AppTab.Todos" />
+    </Footer>
+</ScreenLayout>

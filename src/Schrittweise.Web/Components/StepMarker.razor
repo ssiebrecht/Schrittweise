@@ -1,0 +1,18 @@
+<span class="marker" aria-hidden="true">
+    @if (Row.State == StepState.Done)
+    {
+        <span class="dot done"><SvgIcon Name="IconName.Check" Size="14" /></span>
+    }
+    else if (Row.IsCurrent)
+    {
+        <span class="dot current @(Paused ? "paused" : null)"></span>
+    }
+    else if (Row.State == StepState.Skipped)
+    {
+        <span class="dot skipped"><SvgIcon Name="IconName.Minus" Size="14" StrokeWidth="3.5" /></span>
+    }
+    else
+    {
+        <span class="dot open"></span>
+    }
+</span>

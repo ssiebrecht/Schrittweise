@@ -1,0 +1,75 @@
+.title {
+    font-size: var(--fs-30);
+    line-height: var(--lh-36);
+    font-weight: 700;
+}
+
+.title:focus {
+    outline: none;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h2 {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.routine-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.routine-card:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+}
+
+.routine-card ::deep .svg-icon {
+    color: var(--muted);
+}
+
+.time {
+    /* 52px in the design; grows with the font size. */
+    width: calc(3.25rem * var(--scale));
+    flex-shrink: 0;
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.name {
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+.schedule {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}

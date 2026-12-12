@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <RootNamespace>Schrittweise.Web</RootNamespace>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <StaticWebAssetSpaFallbackEnabled>true</StaticWebAssetSpaFallbackEnabled>
+    <!-- German texts come from Schrittweise.Application.Common.German, so no ICU data is needed. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Schrittweise.Application\Schrittweise.Application.csproj" />
+    <ProjectReference Include="..\Schrittweise.Infrastructure\Schrittweise.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Gateway" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="ErrorOr" />
+    <Using Include="MediatR" />
+    <Using Include="Schrittweise.Application.Common" />
+    <Using Include="Schrittweise.Domain.Common" />
+    <Using Include="Schrittweise.Application.Focus" />
+    <Using Include="Schrittweise.Domain.Focus" />
+    <Using Include="Schrittweise.Web.Components" />
+    <Using Include="Schrittweise.Web.Services" />
+  </ItemGroup>
+
+  <!-- MediatR finds its handlers by reflection: keep them when publishing with trimming. -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="Schrittweise.Application" />
+    <TrimmerRootAssembly Include="MediatR" />
+  </ItemGroup>
+
+</Project>

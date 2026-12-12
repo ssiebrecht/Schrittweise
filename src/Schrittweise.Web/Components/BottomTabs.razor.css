@@ -1,0 +1,31 @@
+.bottom-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--seg-bg);
+}
+
+.tab {
+    flex: 1;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 12px;
+    color: var(--text);
+    font-size: var(--fs-16);
+    line-height: var(--lh-22);
+    text-decoration: none;
+}
+
+.tab:hover {
+    color: var(--primary);
+}
+
+.tab.active {
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 700;
+}

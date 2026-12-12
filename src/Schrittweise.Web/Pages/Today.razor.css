@@ -1,0 +1,41 @@
+/* Takes the room below the day strip; only the timeline in it scrolls. */
+.routines {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+h2 {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.all-link {
+    margin: -12px 0;
+    padding: 12px 0;
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.all-link:hover {
+    text-decoration: underline;
+}
+
+.nothing {
+    padding: 12px 0;
+    font-size: var(--fs-17);
+    line-height: var(--lh-24);
+    color: var(--muted);
+}

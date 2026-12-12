@@ -1,0 +1,29 @@
+.detail-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.overline {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+    color: var(--primary);
+}
+
+h1 {
+    font-size: var(--fs-30);
+    line-height: var(--lh-36);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+h1.compact {
+    font-size: var(--fs-26);
+    line-height: var(--lh-32);
+}
+
+h1:focus {
+    outline: none;
+}

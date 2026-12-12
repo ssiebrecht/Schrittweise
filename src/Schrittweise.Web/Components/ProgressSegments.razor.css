@@ -1,0 +1,27 @@
+.segments {
+    display: flex;
+    gap: 4px;
+}
+
+.segment {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+}
+
+.large .segment {
+    height: 8px;
+    border-radius: 4px;
+}
+
+.done {
+    background: var(--primary);
+}
+
+.open {
+    background: var(--track);
+}
+
+.muted {
+    background: var(--done-bar);
+}

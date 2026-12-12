@@ -1,0 +1,9 @@
+<section class="settings-section">
+    @if (Title is not null)
+    {
+        <h2>@Title</h2>
+    }
+    <div class="group" role="@Role" aria-label="@AriaLabel">
+        @ChildContent
+    </div>
+</section>

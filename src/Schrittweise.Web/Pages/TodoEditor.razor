@@ -1,0 +1,39 @@
+@page "/todos/neu"
+@page "/todos/{Id:guid}/bearbeiten"
+
+<PageTitle>@Heading · Schrittweise</PageTitle>
+
+@if (_notFound)
+{
+    <ScreenLayout Kind="ScreenKind.Detail">
+        <BackNav Href="todos" Label="Zurück zu den TODOs" />
+        <EmptyState Icon="IconName.Todo" Title="Dieses TODO gibt es nicht mehr." Text="Vielleicht wurde es gelöscht." />
+    </ScreenLayout>
+}
+else if (_loaded)
+{
+    <ScreenLayout Kind="ScreenKind.Form" Gap="18">
+        <Header>
+            <FormHeader Title="@Heading" CancelHref="@CancelHref" OnDelete="DeleteCallback" />
+        </Header>
+        <ChildContent>
+            <div class="field">
+                <label for="todo-name">Name</label>
+                <input id="todo-name" type="text" maxlength="60" autocomplete="off" placeholder="Was möchtest du erledigen?"
+                       aria-invalid="@(_errors.Has("Name") ? "true" : null)" aria-describedby="todo-name-error"
+                       @ref="_nameInput" @bind="_name" @bind:event="oninput" />
+                <FieldError Id="todo-name-error" Message="@_errors["Name"]" />
+            </div>
+
+            <FocusModePicker @bind-Value="_mode" WholeThing="das ganze TODO"
+                             FocusMinutes="@(State.Settings?.FocusMinutes ?? 25)" BreakMinutes="@(State.Settings?.ShortBreakMinutes ?? 5)" />
+
+            <StepListEditor Items="_steps" ShowMinutes="@(_mode == FocusMode.StepByStep)" Error="@_errors["Steps"]" />
+
+            <FieldError Message="@_errors["General"]" />
+        </ChildContent>
+        <Footer>
+            <ActionButton OnClick="SaveAsync" Disabled="_busy">Speichern</ActionButton>
+        </Footer>
+    </ScreenLayout>
+}

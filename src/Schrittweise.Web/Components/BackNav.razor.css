@@ -1,0 +1,45 @@
+.back-nav {
+    flex-shrink: 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back {
+    width: 44px;
+    height: 44px;
+    margin-left: -10px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    background: none;
+    color: var(--text);
+}
+
+.back:hover {
+    color: var(--primary);
+}
+
+.trailing {
+    display: flex;
+    align-items: center;
+}
+
+/* "Bearbeiten" link in the nav row */
+.trailing ::deep a,
+.trailing ::deep button {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-size: var(--fs-17);
+    font-weight: 700;
+    text-decoration: none;
+}

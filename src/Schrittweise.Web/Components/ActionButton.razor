@@ -1,0 +1,26 @@
+@if (Href is not null)
+{
+    <a href="@Href" class="@CssClass" aria-label="@AriaLabel" @attributes="Attributes">
+        @if (Icon is { } icon)
+        {
+            <SvgIcon Name="icon" Size="IconSize" StrokeWidth="IconStroke" />
+        }
+        @if (ChildContent is not null)
+        {
+            <span class="label">@ChildContent</span>
+        }
+    </a>
+}
+else
+{
+    <button type="button" class="@CssClass" aria-label="@AriaLabel" disabled="@Disabled" @onclick="OnClick" @attributes="Attributes">
+        @if (Icon is { } icon)
+        {
+            <SvgIcon Name="icon" Size="IconSize" StrokeWidth="IconStroke" />
+        }
+        @if (ChildContent is not null)
+        {
+            <span class="label">@ChildContent</span>
+        }
+    </button>
+}

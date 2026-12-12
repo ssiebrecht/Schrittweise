@@ -1,0 +1,32 @@
+@page "/einstellungen/pomodoro/{Slug}"
+
+<PageTitle>@(_view?.Title ?? "Pomodoro") · Schrittweise</PageTitle>
+
+<ScreenLayout Kind="ScreenKind.Settings" Gap="20">
+    <Header>
+        <BackNav Href="einstellungen" Label="Zurück zu den Einstellungen" />
+    </Header>
+    <ChildContent>
+        @if (_notFound)
+        {
+            <EmptyState Icon="IconName.Clock" Title="Diese Einstellung gibt es nicht." Text="Geh zurück zu den Einstellungen." />
+        }
+        else if (_view is { } view)
+        {
+            <div class="intro">
+                <h1 tabindex="-1">@view.Title</h1>
+                <p>@view.Hint</p>
+            </div>
+
+            <SettingsSection Role="radiogroup" AriaLabel="@view.Title">
+                @foreach (var option in view.Options)
+                {
+                    <SettingsRow @key="option.Value" Role="radio" Label="@option.Label" Checked="option.IsSelected"
+                                 OnClick="() => SelectAsync(option.Value)" />
+                }
+            </SettingsSection>
+
+            <FieldError Message="@_error" />
+        }
+    </ChildContent>
+</ScreenLayout>

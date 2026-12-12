@@ -1,0 +1,69 @@
+@page "/routinen/neu/formular"
+@page "/routinen/{Id:guid}/bearbeiten"
+
+<PageTitle>@Heading · Schrittweise</PageTitle>
+
+@if (_notFound)
+{
+    <ScreenLayout Kind="ScreenKind.Detail">
+        <BackNav Href="" Label="Zurück zu Heute" />
+        <EmptyState Icon="IconName.Repeat" Title="Diese Routine gibt es nicht mehr." Text="Vielleicht wurde sie gelöscht." />
+    </ScreenLayout>
+}
+else if (_loaded)
+{
+    <ScreenLayout Kind="ScreenKind.Form" Gap="16">
+        <Header>
+            <FormHeader Title="@Heading" CancelHref="@CancelHref" OnDelete="DeleteCallback" />
+        </Header>
+        <ChildContent>
+            <div class="name-time">
+                <div class="field grow">
+                    <label for="routine-name">Name</label>
+                    <input id="routine-name" type="text" maxlength="60" autocomplete="off" placeholder="z. B. Morgenroutine"
+                           aria-invalid="@(_errors.Has("Name") ? "true" : null)" aria-describedby="routine-name-error"
+                           @ref="_nameInput" @bind="_name" @bind:event="oninput" />
+                </div>
+                <div class="field time">
+                    <label for="routine-time">Uhrzeit</label>
+                    <input id="routine-time" type="time"
+                           aria-invalid="@(_errors.Has("Time") ? "true" : null)" aria-describedby="routine-time-error"
+                           @ref="_timeInput" @bind="_time" />
+                </div>
+            </div>
+            @if (_errors.Has("Name") || _errors.Has("Time"))
+            {
+                <div class="errors">
+                    <FieldError Id="routine-name-error" Message="@_errors["Name"]" />
+                    <FieldError Id="routine-time-error" Message="@_errors["Time"]" />
+                </div>
+            }
+
+            <div class="reminder">
+                <div class="switch-row">
+                    <span id="remind-label">Zur Uhrzeit erinnern</span>
+                    <ToggleSwitch LabelId="remind-label" @bind-Checked="_remind" />
+                </div>
+                @if (_remind && ReminderHint is { } hint)
+                {
+                    <div class="hint-box">
+                        <span>@hint</span>
+                        <a href="einstellungen">Einstellungen öffnen</a>
+                    </div>
+                }
+            </div>
+
+            <WeekdayPicker @bind-Selected="_days" Error="@_errors["Days"]" />
+
+            <FocusModePicker @bind-Value="_mode" WholeThing="die ganze Routine"
+                             FocusMinutes="@(State.Settings?.FocusMinutes ?? 25)" BreakMinutes="@(State.Settings?.ShortBreakMinutes ?? 5)" />
+
+            <StepListEditor Items="_steps" ShowMinutes="true" Error="@_errors["Steps"]" />
+
+            <FieldError Message="@_errors["General"]" />
+        </ChildContent>
+        <Footer>
+            <ActionButton OnClick="SaveAsync" Disabled="_busy">Speichern</ActionButton>
+        </Footer>
+    </ScreenLayout>
+}

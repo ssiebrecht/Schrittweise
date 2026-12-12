@@ -1,0 +1,15 @@
+.title {
+    font-size: var(--fs-30);
+    line-height: var(--lh-36);
+    font-weight: 700;
+}
+
+.title:focus {
+    outline: none;
+}
+
+.text {
+    font-size: var(--fs-17);
+    line-height: var(--lh-24);
+    color: var(--muted);
+}

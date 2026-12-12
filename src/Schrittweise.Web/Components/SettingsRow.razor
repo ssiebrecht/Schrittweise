@@ -1,0 +1,39 @@
+@if (Href is not null)
+{
+    <a href="@Href" class="settings-row @(Accent ? "accent" : null)">
+        <span class="label">@Label</span>
+        @if (Value is not null)
+        {
+            <span class="value">@Value</span>
+        }
+        <SvgIcon Name="IconName.Chevron" Size="18" />
+    </a>
+}
+else if (Role == "radio")
+{
+    <button type="button" role="radio" aria-checked="@(Checked ? "true" : "false")" class="settings-row" @onclick="OnClick">
+        <span class="text">
+            <span class="label @(Checked ? "checked" : null)">@Label</span>
+            @if (Note is not null)
+            {
+                <span class="note">@Note</span>
+            }
+        </span>
+        <span class="radio" aria-hidden="true">
+            @if (Checked)
+            {
+                <span class="radio-on"><SvgIcon Name="IconName.Check" Size="16" /></span>
+            }
+            else
+            {
+                <span class="radio-off"></span>
+            }
+        </span>
+    </button>
+}
+else
+{
+    <div class="settings-row static">
+        @ChildContent
+    </div>
+}

@@ -1,0 +1,46 @@
+.form-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cancel,
+.delete {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: var(--fs-17);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cancel {
+    color: var(--primary);
+}
+
+.delete {
+    color: var(--danger);
+}
+
+.delete:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    font-size: var(--fs-28);
+    line-height: var(--lh-34);
+    font-weight: 700;
+}
+
+h1:focus {
+    outline: none;
+}

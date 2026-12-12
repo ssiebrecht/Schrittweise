@@ -1,0 +1,13 @@
+<div class="screen">
+    @if (Header is not null)
+    {
+        <div class="screen-header header-@KindName">@Header</div>
+    }
+    <div class="screen-body @BodyClass">
+        @ChildContent
+    </div>
+    @if (Footer is not null)
+    {
+        <div class="screen-footer footer-@KindName">@Footer</div>
+    }
+</div>

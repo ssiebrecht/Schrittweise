@@ -1,0 +1,24 @@
+﻿@inherits LayoutComponentBase
+
+<div class="phone" style="--scale: @ScaleText" lang="de">
+    @if (!State.IsReady)
+    {
+        <div class="app-loading" role="status">
+            <span class="app-loading-name">Schrittweise</span>
+            <span class="app-loading-text">Wird geladen …</span>
+        </div>
+    }
+    else if (MustOnboard)
+    {
+        <div class="app-loading" role="status">
+            <span class="app-loading-name">Schrittweise</span>
+        </div>
+    }
+    else
+    {
+        <main class="page">
+            @Body
+        </main>
+        <ReminderBanner />
+    }
+</div>

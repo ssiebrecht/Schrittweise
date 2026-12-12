@@ -1,0 +1,40 @@
+@page "/einstellungen/schriftgroesse"
+
+<PageTitle>Schriftgröße · Schrittweise</PageTitle>
+
+<ScreenLayout Kind="ScreenKind.Settings" Gap="20">
+    <Header>
+        <BackNav Href="einstellungen" Label="Zurück zu den Einstellungen" />
+    </Header>
+    <ChildContent>
+        <div class="intro">
+            <h1 tabindex="-1">Schriftgröße</h1>
+            <p>Gilt für die ganze App. Die Vorschau unten zeigt, wie es aussieht.</p>
+        </div>
+
+        <SettingsSection Role="radiogroup" AriaLabel="Schriftgröße">
+            @foreach (var size in FontSizes.All)
+            {
+                <SettingsRow @key="size" Role="radio" Label="@FontSizes.Label(size)" Note="@FontSizes.Note(size)"
+                             Checked="@(Current == size)" OnClick="() => SelectAsync(size)" />
+            }
+        </SettingsSection>
+
+        <section class="preview" aria-labelledby="preview-heading">
+            <h2 id="preview-heading">Vorschau</h2>
+            <div class="preview-card" aria-hidden="true">
+                <span class="preview-head">
+                    <span class="preview-name">Mittagsroutine</span>
+                    <span class="preview-meta">37 Min</span>
+                </span>
+                <span class="preview-meta">1 von 4 Schritten</span>
+                <ProgressSegments States="PreviewStates" />
+            </div>
+            <div class="preview-step" aria-hidden="true">
+                <span class="preview-mark"></span>
+                <span class="preview-title">In Ruhe essen</span>
+                <span class="preview-meta">20 Min</span>
+            </div>
+        </section>
+    </ChildContent>
+</ScreenLayout>

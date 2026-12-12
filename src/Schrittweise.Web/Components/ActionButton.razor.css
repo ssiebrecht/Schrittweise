@@ -1,0 +1,90 @@
+.action-button {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 16px;
+    font-size: var(--fs-17);
+    line-height: var(--lh-22);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.action-button.inline {
+    flex: 0 0 auto;
+}
+
+.label {
+    min-width: 0;
+}
+
+/* Sizes: the design's heights, allowed to grow with larger text. */
+.size-large {
+    min-height: 56px;
+}
+
+.size-medium {
+    min-height: 52px;
+}
+
+.size-small {
+    min-height: 48px;
+}
+
+.size-compact {
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: var(--fs-16);
+}
+
+/* Variants */
+.primary {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.primary:hover {
+    background: var(--primary-hover);
+    color: var(--on-primary);
+}
+
+.outline {
+    border: 1.5px solid var(--primary);
+    background: var(--surface);
+    color: var(--primary);
+}
+
+.outline:hover {
+    border-color: var(--primary-hover);
+    color: var(--primary-hover);
+}
+
+.neutral {
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.neutral:hover {
+    color: var(--text);
+    background: #F5F7F5;
+}
+
+.text {
+    background: none;
+    color: var(--primary);
+}
+
+.text:hover {
+    color: var(--primary-hover);
+}
+
+.action-button:disabled {
+    opacity: 0.5;
+}

@@ -1,0 +1,121 @@
+.screen {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+}
+
+.screen-header {
+    flex-shrink: 0;
+}
+
+.header-form {
+    padding: 16px 20px 4px;
+}
+
+.header-settings,
+.header-detail {
+    padding: 16px 20px 0;
+}
+
+.screen-body {
+    flex: 1;
+    min-height: 0;
+    /* With ScreenScroll.List this only kicks in when the window is too small for the list. */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Phones overlay their scrollbar; keep the desktop one slim so the frame still reads as a phone. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Padding per kind of screen, taken from the artboards.
+   The bottom padding is a variable so a ScrollArea can scroll right down to the footer. */
+.kind-tab {
+    --screen-pad-bottom: 12px;
+    padding: 28px 20px var(--screen-pad-bottom);
+}
+
+.kind-detail {
+    --screen-pad-bottom: 20px;
+    padding: 16px 20px var(--screen-pad-bottom);
+}
+
+.kind-form {
+    --screen-pad-bottom: 24px;
+    padding: 4px 20px var(--screen-pad-bottom);
+}
+
+.kind-settings {
+    --screen-pad-bottom: 20px;
+    padding: 24px 20px var(--screen-pad-bottom);
+}
+
+.kind-onboarding {
+    --screen-pad-bottom: 20px;
+    padding: 72px 20px var(--screen-pad-bottom);
+}
+
+/* Without a footer a ScrollArea runs down to the screen's bottom edge;
+   with one it stops at the usual distance above it, so rows don't slide right under the buttons. */
+.no-footer {
+    --scroll-bleed-bottom: var(--screen-pad-bottom);
+}
+
+/* The whole body scrolls: keep the scrollbar's room reserved at the screen's edge,
+   so the content neither jumps nor gets narrower than the header and footer. */
+.screen-body.scroll-screen {
+    scrollbar-gutter: stable;
+    padding-right: max(0px, calc(20px - var(--scrollbar-width, 0px)));
+}
+
+.gap-16 {
+    gap: 16px;
+}
+
+.gap-18 {
+    gap: 18px;
+}
+
+.gap-20 {
+    gap: 20px;
+}
+
+.gap-24 {
+    gap: 24px;
+}
+
+.gap-28 {
+    gap: 28px;
+}
+
+.gap-36 {
+    gap: 36px;
+}
+
+.screen-footer {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-tab {
+    padding: 12px 20px 20px;
+}
+
+.footer-detail,
+.footer-onboarding,
+.footer-settings {
+    padding: 0 20px 20px;
+    gap: 10px;
+}
+
+.footer-form {
+    padding: 12px 20px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+}

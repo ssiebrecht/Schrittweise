@@ -1,0 +1,21 @@
+<div class="step-row @(Compact ? "compact" : null)">
+    <button type="button" class="toggle" aria-pressed="@(IsDone ? "true" : "false")" aria-label="@AriaLabel" disabled="@Disabled" @onclick="OnToggle">
+        @if (IsDone)
+        {
+            <span class="mark done"><SvgIcon Name="IconName.Check" Size="16" /></span>
+        }
+        else if (IsSkipped)
+        {
+            <span class="mark skipped"><SvgIcon Name="IconName.Minus" Size="16" /></span>
+        }
+        else
+        {
+            <span class="mark open"></span>
+        }
+    </button>
+    <span class="title @(IsDone || IsSkipped ? "resolved" : null)">@Title</span>
+    @if (Meta is not null)
+    {
+        <span class="meta">@Meta</span>
+    }
+</div>

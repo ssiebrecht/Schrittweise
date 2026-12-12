@@ -1,0 +1,107 @@
+.focus-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.ring-word {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.ring-word.muted,
+.ring-time.muted {
+    color: var(--muted);
+}
+
+.ring-word.break {
+    color: var(--break);
+}
+
+.ring-time {
+    font-size: 56px;
+    line-height: 60px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ring-sub {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}
+
+.phase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.phase-text {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+    text-align: center;
+}
+
+.phase-segments {
+    display: flex;
+    gap: 6px;
+}
+
+.phase-segment {
+    width: 40px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--track);
+}
+
+.phase-segment.filled {
+    background: var(--primary);
+}
+
+.button-row {
+    align-self: stretch;
+    display: flex;
+    gap: 12px;
+}
+
+.button-row ::deep .later {
+    width: 148px;
+    padding: 0 8px;
+}
+
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.steps-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+h2 {
+    font-size: var(--fs-20);
+    line-height: var(--lh-26);
+    font-weight: 700;
+}
+
+.count {
+    font-size: var(--fs-15);
+    line-height: var(--lh-20);
+    color: var(--muted);
+}
+
+.step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}

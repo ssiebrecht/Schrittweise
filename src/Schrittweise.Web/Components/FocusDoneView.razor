@@ -1,0 +1,32 @@
+<div class="celebration">
+    <div class="rings" aria-hidden="true">
+        <div class="ring-middle">
+            <div class="ring-core"><SvgIcon Name="IconName.Check" Size="40" StrokeWidth="3" /></div>
+        </div>
+    </div>
+
+    <div class="text">
+        <span class="name">@State.Name</span>
+        <h1 tabindex="-1">Geschafft.</h1>
+        <p>@Summary</p>
+    </div>
+</div>
+
+@if (State.NextUp is { } next)
+{
+    <div class="next">
+        <span class="next-label">Als Nächstes heute</span>
+        <span class="next-title">@next</span>
+    </div>
+}
+
+<div class="actions">
+    @if (State.Target.Kind == FocusTargetKind.Routine)
+    {
+        <ActionButton Href="">Zurück zu Heute</ActionButton>
+    }
+    else
+    {
+        <ActionButton Href="todos">Zurück zu den TODOs</ActionButton>
+    }
+</div>
